@@ -1,5 +1,5 @@
 {% set name = "PyClibrary" %}
-{% set version = "0.2.2" %}
+{% set version = "0.4.3" %}
 
 
 package:
@@ -7,11 +7,11 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name|lower }}-{{ version }}.tar.gz
-  sha256: 9902fffe361bb86f57ab62aa4195ec4dd382b63c5c6892be6d9784ec0a3575f7
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name|lower }}-{{ version }}.tar.gz
+  sha256: a9e0395295fe1053c8c62658e3893fe8e0e42054b27234353f44cc0b3cfc7cab
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
 
@@ -21,7 +21,7 @@ requirements:
     - python {{ python_min }}
     - setuptools
   run:
-    - pyparsing >=2.3.1,<4
+    - pyparsing >=3.1.0,<4
     - python >={{ python_min }}
 
 test:
